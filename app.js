@@ -528,6 +528,9 @@ function switchTeacherTab(tabId) {
   if (tabId === "tab-attendance") renderAttendanceHistory();
   if (tabId === "tab-tuition") renderTuitionManagement();
   if (tabId === "tab-schedule") renderWeeklySchedule();
+  if (window.matchMedia("(max-width: 768px)").matches) {
+    window.scrollTo(0, 0);
+  }
   syncHostFrameHeight();
 }
 
@@ -904,13 +907,13 @@ function renderClassStudentsTable(classId) {
 
   tbody.innerHTML = students.map(s => `
     <tr>
-      <td><strong>${escapeHtml(s.code || "HV")}</strong></td>
-      <td><strong>${escapeHtml(s.name)}</strong></td>
-      <td><span style="font-family: var(--font-cn); color: var(--primary); font-weight: 500;">${escapeHtml(s.chineseName || "-")}</span></td>
-      <td>${escapeHtml(s.phone)}</td>
-      <td>${escapeHtml(s.joinDate || "-")}</td>
-      <td><small style="color: var(--text-muted);">${escapeHtml(s.note || "-")}</small></td>
-      <td>
+      <td data-label="Mã HV"><strong>${escapeHtml(s.code || "HV")}</strong></td>
+      <td data-label="Họ tên"><strong>${escapeHtml(s.name)}</strong></td>
+      <td data-label="Tên Hán"><span style="font-family: var(--font-cn); color: var(--primary); font-weight: 500;">${escapeHtml(s.chineseName || "-")}</span></td>
+      <td data-label="SĐT / Zalo">${escapeHtml(s.phone)}</td>
+      <td data-label="Ngày vào học">${escapeHtml(s.joinDate || "-")}</td>
+      <td data-label="Ghi chú"><small style="color: var(--text-muted);">${escapeHtml(s.note || "-")}</small></td>
+      <td data-label="" class="cell-action">
         <div style="display: flex; gap: 4px;">
           <button class="btn-icon" style="width: 28px; height: 28px;" title="Sửa học viên" onclick="openEditStudentModal('${s.id}')">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -1143,13 +1146,13 @@ function renderAttendanceHistory() {
 
     return `
       <tr style="cursor: pointer;" onclick="openEditAttendanceModal('${session.id}')" title="Bấm trực tiếp vào buổi học để điểm danh">
-        <td>${sessionCol}</td>
-        <td>
+        <td data-label="Buổi học">${sessionCol}</td>
+        <td data-label="Ngày học">
           <strong style="font-size: 13.5px;">${formatDateDisplay(session.date)}</strong>
         </td>
-        <td>${badgeHtml}</td>
-        <td>${statusHtml}</td>
-        <td style="text-align: right;">${actionBtnHtml}</td>
+        <td data-label="Sĩ số">${badgeHtml}</td>
+        <td data-label="Tình trạng">${statusHtml}</td>
+        <td data-label="" class="cell-action">${actionBtnHtml}</td>
       </tr>
     `;
   }).join("");
@@ -1420,17 +1423,17 @@ function renderTuitionManagement() {
 
     return `
       <tr>
-        <td>
+        <td data-label="Học viên">
           <div style="font-weight: 600;">${escapeHtml(item.student.name)}</div>
           ${item.student.chineseName ? `<small style="font-family: var(--font-cn); color: var(--primary);">${escapeHtml(item.student.chineseName)}</small>` : ""}
         </td>
-        <td><small>${escapeHtml(item.cls.name)}</small></td>
-        <td><strong style="color: var(--primary);">${item.attendedCount} buổi</strong></td>
-        <td><small style="color: var(--text-muted);">${item.feeCalculationText}</small></td>
-        <td>
+        <td data-label="Lớp học"><small>${escapeHtml(item.cls.name)}</small></td>
+        <td data-label="Số buổi"><strong style="color: var(--primary);">${item.attendedCount} buổi</strong></td>
+        <td data-label="Cách tính"><small style="color: var(--text-muted);">${item.feeCalculationText}</small></td>
+        <td data-label="Tổng cộng">
           <strong style="font-size: 14.5px; color: var(--text-main);">${formatVND(item.dueAmount)}</strong>
         </td>
-        <td>${statusBadge}</td>
+        <td data-label="Trạng thái" class="cell-action">${statusBadge}</td>
       </tr>
     `;
   }).join("");
