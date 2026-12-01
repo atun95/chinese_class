@@ -1,4 +1,6 @@
+import json
 import os
+import re
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -110,10 +112,12 @@ def build_full_html():
         </script>
         """
 
-    # Nhúng trực tiếp CSS
-    index_html = index_html.replace(
-        '<link rel="stylesheet" href="style.css">',
-        f'<style>\n{style_css}\n</style>'
+    # Nhúng trực tiếp CSS (kể cả khi href có ?v=...)
+    index_html = re.sub(
+        r'<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">',
+        lambda _match: f"<style>\n{style_css}\n</style>",
+        index_html,
+        count=1,
     )
 
     # Nhúng Google Firebase Compat CDN SDK trước các script ứng dụng
@@ -137,10 +141,12 @@ def build_full_html():
     </script>
     """
 
-    # Thay các thẻ script trong index.html
-    import re
-    # Xóa các dòng link script config.js, mock-data.js, app.js cũ
-    index_html = re.sub(r'<script\s+src=["\'](config\.js|mock-data\.js|app\.js)["\']><\/script>', '', index_html)
+    # Xóa script local (kể cả ?v=...) rồi nhúng nội dung vào bên dưới
+    index_html = re.sub(
+        r'''<script\s+src=["'](?:config|mock-data|app)\.js(?:\?[^"']*)?["']></script>\s*''',
+        "",
+        index_html,
+    )
     
     # Chèn khối script mới trước </body>
     if "</body>" in index_html:
