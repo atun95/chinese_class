@@ -1677,20 +1677,23 @@ html.embedded-host .modal-backdrop.open {
   }
 
   body {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
     background: #f1f5f9;
   }
 
   .app-header {
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(12px);
+    z-index: 50;
   }
 
   .header-container {
     flex-direction: row;
     align-items: center;
-    padding: 10px 14px;
-    padding-top: calc(10px + env(safe-area-inset-top));
+    box-sizing: border-box;
+    min-height: calc(56px + env(safe-area-inset-top));
+    padding: 0 14px;
+    padding-top: env(safe-area-inset-top);
     gap: 10px;
   }
 
@@ -1719,7 +1722,9 @@ html.embedded-host .modal-backdrop.open {
   }
 
   .main-content {
-    padding: 12px 12px 24px;
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px 24px;
   }
 
   #view-teacher:has(.nav-tab[data-tab="tab-classes"]:not(.active)) .stats-grid {
@@ -1773,21 +1778,19 @@ html.embedded-host .modal-backdrop.open {
   }
 
   .nav-tabs {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 60;
-    margin: 0;
+    order: -1;
+    position: sticky;
+    top: calc(56px + env(safe-area-inset-top));
+    z-index: 49;
+    margin: 0 -12px 14px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(16px);
-    border-top: 1px solid var(--border-color);
-    border-bottom: none;
-    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    gap: 0;
+    padding: 0;
+    background: #fff;
+    border-top: none;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: none;
   }
 
   .nav-tab {
@@ -1798,19 +1801,19 @@ html.embedded-host .modal-backdrop.open {
     padding: 6px 2px;
     font-size: 11px;
     font-weight: 600;
-    border-bottom: none;
-    border-radius: 12px;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
     white-space: nowrap;
   }
 
   .nav-tab svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
   }
 
   .nav-tab.active {
-    background: var(--primary-light);
-    border-bottom-color: transparent;
+    background: transparent;
+    border-bottom-color: var(--primary);
   }
 
   .nav-label-long {
@@ -2201,7 +2204,7 @@ html.embedded-host .modal-backdrop.open {
   .toast {
     left: 12px;
     right: 12px;
-    bottom: calc(86px + env(safe-area-inset-bottom));
+    bottom: calc(16px + env(safe-area-inset-bottom));
     text-align: center;
   }
 }
